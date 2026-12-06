@@ -1,12 +1,12 @@
 import java.util.*;
 class Solution {
     public int minMoves(int[] nums) {
-        Arrays.sort(nums);
-        int max = nums[nums.length - 1];
-        int count=0;
-        for(int i=0; i<=nums.length-1; i++){
-            count += max - nums[i];
-        }
-        return count;
+      int sum=0;
+      int max = nums[0];
+      for(int i=0; i<nums.length; i++){
+        max = Math.max(max, nums[i]);
+        sum+=nums[i];
+      }
+      return (max*nums.length)-sum;
     }
 }

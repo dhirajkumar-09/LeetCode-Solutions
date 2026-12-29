@@ -1,15 +1,9 @@
-import java.util.*;
-
 class Solution {
     public boolean judgeSquareSum(int c) {
-        ArrayList<Long> squares = new ArrayList<>();
-        for (long i = 0; i * i <= c; i++) {
-            squares.add(i * i);
-        }
-        int left = 0;
-        int right = squares.size() - 1;
+        long left = 0;
+        long right = (long) Math.sqrt(c);
         while (left <= right) {
-            long sum = squares.get(left) + squares.get(right);
+            long sum = left * left + right * right;
             if (sum == c) {
                 return true;
             } else if (sum < c) {

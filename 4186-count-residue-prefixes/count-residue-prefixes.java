@@ -1,17 +1,14 @@
-import java.util.HashSet;
-import java.util.Set;
-
 class Solution {
     public int residuePrefixes(String s) {
-        Set<Character> seen = new HashSet<>();
-        int count = 0;
+        HashSet<Character> uniq = new HashSet<>();
+        int sum = 0;
         for (int i = 0; i < s.length(); i++) {
-            seen.add(s.charAt(i));
-            int prefixLength = i + 1;
-            if (seen.size() == prefixLength % 3) {
-                count++;
-            }
+            uniq.add(s.charAt(i));
+            if (uniq.size() == (i + 1) % 3) 
+                sum++;
+            if (uniq.size() > 2) 
+                break;
         }
-        return count;
+        return sum;
     }
 }
